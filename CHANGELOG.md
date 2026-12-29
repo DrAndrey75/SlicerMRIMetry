@@ -2,6 +2,13 @@
 
 All notable changes to **SlicerMRIMetry** are documented in this file.
 
+## [1.3.0] - 2026-12-29
+### Added
+- Full Jin et al. (JSES 2026, doi:10.1016/j.jse.2026.09.013) 3D glenoid morphometry family (`*_jin2026`): glenoid height, width, Glenoid Index (GI), version, inclination, axial glenoid depth, humeral head containment angle, inferior two-thirds glenoid circle diameter, and humeral head-to-glenoid diameter ratio (D/d).
+- 3D Slicer Markups for Jin 2026 measurements: height line, width line, depth line, and containment angle (`vtkMRMLMarkupsAngleNode`).
+- Explicit `ct_definition_on_mri` QC flag, thick-slice `WARN`, and medial scapula FOV-crop flag (`scapular_spine_surrogate_fov_cropped`).
+- Concave glenoid synthetic phantom tests in `tests/test_synthetic.py` and `MRIMetryTest`.
+
 ## [1.2.1] - 2026-12-29
 ### Added
 - Screenshots of the MRI-metry module and of the slice/3D views with landmark markups, captured on a synthetic shoulder phantom (no patient data).

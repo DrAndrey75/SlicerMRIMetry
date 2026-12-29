@@ -130,6 +130,27 @@ def generate_draft_report_ru(
 
     lines.append("")
 
+
+    # 3D-параметры гленоида по Jin et al. (JSES 2026; КТ-определения на МРТ)
+    r_gh = by_id.get("glenoid_height_mm_jin2026")
+    r_gw = by_id.get("glenoid_width_mm_jin2026")
+    r_gi = by_id.get("glenoid_index_jin2026")
+    r_gd = by_id.get("glenoid_depth_mm_jin2026")
+    r_ca = by_id.get("humeral_head_containment_angle_jin2026_deg")
+    r_dr = by_id.get("head_to_glenoid_diameter_ratio_jin2026")
+    jin_parts = []
+    if r_gh and r_gh.qc != "FAIL" and r_gh.value is not None and r_gw and r_gw.value is not None:
+        gi_s = f", GI = {r_gi.value:.2f}" if (r_gi and r_gi.value is not None) else ""
+        jin_parts.append(f"размеры гленоида {r_gh.value:.1f} × {r_gw.value:.1f} мм{gi_s}")
+    if r_gd and r_gd.qc != "FAIL" and r_gd.value is not None:
+        jin_parts.append(f"глубина гленоида {r_gd.value:.1f} мм")
+    if r_ca and r_ca.qc != "FAIL" and r_ca.value is not None:
+        jin_parts.append(f"угол охвата головки {r_ca.value:.1f}°")
+    if r_dr and r_dr.qc != "FAIL" and r_dr.value is not None:
+        jin_parts.append(f"отношение диаметров D/d = {r_dr.value:.2f}")
+    if jin_parts:
+        lines.append(f"- Морфометрия гленоида по Jin et al. (2026, КТ-определения на МРТ): {'; '.join(jin_parts)}.")
+
     # --- Блок 2: Акромион ---
     lines.append("2. Морфометрия акромиона:")
 

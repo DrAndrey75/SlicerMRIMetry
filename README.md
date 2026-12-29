@@ -36,6 +36,22 @@ SlicerMRIMetry builds an anatomical scapular coordinate system on a 1 mm isotrop
 | `chd_3d_mm` | Coracohumeral distance (3D minimum distance between coracoid and humeral head) | mm |
 | `bone_volumes_cm3` | Volumes of bone structures and fragments (labels 1–3, 16–20; lateral clavicle `M_20mm`) | cm³ |
 
+
+### 1b. 3D Glenoid Morphometry — Jin et al. (JSES 2026) Family (`glenoid_jin2026.py`)
+
+Implemented following Jin H, Pang L, Chen S, Zhang G, Li J, Huang Y, Tang X, *"Association between glenohumeral bony morphology and anterior shoulder instability: an advanced three-dimensional analysis"*, **J Shoulder Elbow Surg** 2026 (doi:10.1016/j.jse.2026.09.013).
+
+> **CT-to-MRI Caveat:** These six parameters were defined on 1 mm 3D CT reconstructions. When applied to MRI masks, every metric carries the `ct_definition_on_mri` QC flag, thick clinical slices (> 2.5 mm) trigger `WARN`, and cropped medial scapular borders flag the scapular spine surrogate (`scapular_spine_surrogate_fov_cropped`). Literature values below are **CT control cohort statistics quoted for reference only** and must **not** be used as normative MRI thresholds.
+
+| Parameter ID | Article Definition & Implementation | Unit | CT Control Reference (Jin et al., 2026) |
+|---|---|---|---|
+| `glenoid_height_mm_jin2026`, `glenoid_width_mm_jin2026`, `glenoid_index_jin2026` | En-face maximal SI height (h), maximal AP width (w), and Glenoid Index GI = h/w (Fig. 1a) | mm, ratio | GI: 1.32 ± 0.10 |
+| `glenoid_inclination_jin2026_deg` | Angle θ − 90° between glenoid pole line l_C and scapular spine/fossa axis l_AB in posterior scapular view; positive = superior tilt (Fig. 1b) | deg | 6.0° (IQR 4.1°–7.8°) |
+| `glenoid_version_jin2026_deg` | Friedman axial glenoid version α − 90°; positive = anteversion, negative = retroversion (Fig. 2a) | deg | −1.4° (IQR −3.0° to +1.1°) |
+| `humeral_head_containment_angle_jin2026_deg` | Angle ∠GFH on the standardized axial plane from humeral head center F to anterior (G) and posterior (H) glenoid rims (Fig. 2b) | deg | 60.8° ± 2.2° |
+| `glenoid_depth_mm_jin2026` | Maximum perpendicular distance d from anterior–posterior rim chord l_IJ to the deepest point on the axial glenoid concavity (Fig. 2c) | mm | 3.6 ± 0.9 mm |
+| `glenoid_inferior_circle_diameter_mm_jin2026`, `head_to_glenoid_diameter_ratio_jin2026` | Best-fit circle diameter d of the inferior two-thirds of the glenoid rim and humeral head sphere-to-glenoid diameter ratio D/d (Fig. 3) | mm, ratio | D/d: 1.71 (IQR 1.61–1.79) |
+
 ### 2. Acromion Morphometry (`acromion.py`)
 | Parameter ID | Description & Method / Reference | Unit |
 |---|---|---|

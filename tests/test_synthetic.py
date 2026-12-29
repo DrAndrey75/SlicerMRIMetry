@@ -309,3 +309,83 @@ def test_acromion_multiplane_fusion_flag():
     assert len(used_sids) == 2
     assert src_plane == "MPR_fused"
     assert "acromion_multiplane_fused_iso1mm" in src_flags
+
+
+def test_jin2026_concave_glenoid_phantom():
+    """Синтетический фантом с вогнутым гленоидом с известными h=34 мм, w=26 мм, depth=3.5 мм, D=48 мм."""
+    shape = (140, 110, 110)
+    aff = np.eye(4, dtype=np.float64)
+    aff[:3, 3] = [-70.0, -55.0, -55.0]
+    xg, yg, zg = np.meshgrid(
+        np.arange(shape[0]) - 70.0,
+        np.arange(shape[1]) - 55.0,
+        np.arange(shape[2]) - 55.0,
+        indexing="ij",
+    )
+    msk = np.zeros(shape, dtype=np.uint8)
+    img = np.full(shape, 40.0, dtype=np.float32)
+
+    # Humeral head (16): R=24 mm centered at (26, 0, 0) => D=48 mm
+    oh = np.array([26.0, 0.0, 0.0])
+    dist_h = np.sqrt((xg - oh[0]) ** 2 + yg ** 2 + zg ** 2)
+    msk[(dist_h <= 24.0) & (zg >= -18.0)] = 16
+
+    # Concave glenoid (17): pear-like/elliptical en-face h=34 mm (z in [-17, 17]), w=26 mm (y in [-13, 13]),
+    # inferior 2/3 circular radius = 13 mm (d=26 mm), axial parabolic concavity depth = 3.5 mm
+    # x_art(y) = 3.5 * (y / 13)^2 - 3.5  => at rim |y|=13: x=0; at center y=0: x=-3.5 (depth = 3.5 mm)
+    x_art = 3.5 * np.minimum(1.0, (yg / 13.0) ** 2) - 3.5
+    in_inf = (zg <= 4.0) & (yg ** 2 + (zg + 4.0) ** 2 <= 13.0 ** 2)
+    in_sup = (zg > 4.0) & ((yg / 10.0) ** 2 + ((zg - 4.0) / 13.0) ** 2 <= 1.0)
+    m17 = (in_inf | in_sup) & (xg <= x_art) & (xg >= x_art - 5.0)
+    msk[m17 & (msk == 0)] = 17
+
+    # Scapula body (2) extending medially to x = -62 mm
+    m2 = (xg <= -5.0) & (xg >= -62.0) & (np.abs(yg) <= 4.0) & (zg >= -28.0) & (zg <= 12.0)
+    msk[m2 & (msk == 0)] = 2
+
+    sd = SeriesData(
+        series_id="SYNTH_JIN2026__T1_Ax",
+        visit_id="SYNTH_JIN2026",
+        seq_tag="T1",
+        plane_tag="Ax",
+        filename_plane_tag="Ax",
+        image_ras=img,
+        mask_ras=msk,
+        affine_ras=aff,
+        zooms_ras=(1.0, 1.0, 1.0),
+        through_plane_axis=2,
+        slice_thickness_mm=1.0,
+        inplane_spacing_mm=1.0,
+        is_fat_suppressed_meta=False,
+        labels_present=sorted(int(x) for x in np.unique(msk) if x > 0),
+    )
+    visit = VisitData(visit_id="SYNTH_JIN2026", side="R", series={sd.series_id: sd}, ref_series_id=sd.series_id)
+    cfg = load_config()
+    cs = build_scapular_cs(sd, side="R")
+    landmarks = {}
+    res = compute_bone_metrics(visit, cs, cfg, landmarks)
+    by_id = {r.param_id: r for r in res}
+
+    # Height ~ 34 mm, Width ~ 26 mm, GI ~ 34/26 = 1.308
+    assert abs(by_id["glenoid_height_mm_jin2026"].value - 34.0) < 2.0
+    assert abs(by_id["glenoid_width_mm_jin2026"].value - 26.0) < 2.0
+    assert abs(by_id["glenoid_index_jin2026"].value - (34.0 / 26.0)) < 0.12
+    assert "ct_definition_on_mri" in by_id["glenoid_index_jin2026"].flags
+
+    # Concave depth ~ 3.5 mm
+    assert abs(by_id["glenoid_depth_mm_jin2026"].value - 3.5) < 1.0
+
+    # Containment angle: F=(26,0), G=(0,+13), H=(0,-13) => 2 * atan(13/26) = 53.13 deg
+    expected_alpha = float(np.degrees(2.0 * np.arctan(np.sqrt(13.0**2 - 4.0**2) / 26.33)))
+    assert abs(by_id["humeral_head_containment_angle_jin2026_deg"].value - expected_alpha) < 4.0
+
+    # Inferior 2/3 circle diameter ~ 26 mm, D/d ~ 48/26 = 1.846
+    assert abs(by_id["glenoid_inferior_circle_diameter_mm_jin2026"].value - 26.0) < 2.0
+    assert abs(by_id["head_to_glenoid_diameter_ratio_jin2026"].value - (48.0 / 26.0)) < 0.15
+
+    # Version ~ 0 deg
+    assert abs(by_id["glenoid_version_jin2026_deg"].value) < 3.5
+
+    # Landmarks populated for Markups
+    for k in ("jin2026_height_sup", "jin2026_width_ant", "jin2026_depth_deepest_pt", "jin2026_containment_F"):
+        assert k in landmarks

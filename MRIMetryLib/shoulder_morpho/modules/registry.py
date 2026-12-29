@@ -121,6 +121,15 @@ def build_registry_export(
         "csa_3d_proj_deg",
         "gfdi_3muscle",
         "gfdi_continuous_pct",
+        "glenoid_height_mm_jin2026",
+        "glenoid_width_mm_jin2026",
+        "glenoid_index_jin2026",
+        "glenoid_version_jin2026_deg",
+        "glenoid_inclination_jin2026_deg",
+        "glenoid_depth_mm_jin2026",
+        "humeral_head_containment_angle_jin2026_deg",
+        "glenoid_inferior_circle_diameter_mm_jin2026",
+        "head_to_glenoid_diameter_ratio_jin2026",
     ]
     extra_p0_out: dict[str, Any] = {}
     for k in extra_p0_fields:

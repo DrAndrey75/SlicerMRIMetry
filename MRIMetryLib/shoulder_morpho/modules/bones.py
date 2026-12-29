@@ -8,6 +8,7 @@ from ..coords import ScapularCoordSystem, _normalize, build_scapular_cs, mask_wo
 from ..fusion import select_series
 from ..io import DEFAULT_LABELS_V3, DEFERRED_TEAR_LABELS, resample_mask_iso
 from ..types import MeasurementResult, SeriesData, VisitData, make_fail
+from .glenoid_jin2026 import compute_glenoid_jin2026_metrics
 
 
 def _slice_thickness_qc(series: SeriesData, cfg: dict[str, Any]) -> tuple[str, list[str]]:
@@ -744,6 +745,7 @@ def compute_bone_metrics(
         results.extend(_compute_glenoid_inclination(visit, cs_ref, cfg, landmarks))
         results.extend(_compute_subluxation(visit, cs_ref, cfg))
         results.extend(_compute_ahd(visit, cs_ref, cfg, landmarks))
+        results.extend(compute_glenoid_jin2026_metrics(visit, cs_ref, cfg, landmarks, results))
     else:
         for pid, unit in [
             ("humeral_head_radius_mm", "мм"),
@@ -759,6 +761,15 @@ def compute_bone_metrics(
             ("humeral_head_migration_si_mm", "мм"),
             ("ahd_2d_cor_mm", "мм"),
             ("ahd_3d_mm", "мм"),
+            ("glenoid_height_mm_jin2026", "мм"),
+            ("glenoid_width_mm_jin2026", "мм"),
+            ("glenoid_index_jin2026", ""),
+            ("glenoid_version_jin2026_deg", "°"),
+            ("glenoid_inclination_jin2026_deg", "°"),
+            ("glenoid_depth_mm_jin2026", "мм"),
+            ("humeral_head_containment_angle_jin2026_deg", "°"),
+            ("glenoid_inferior_circle_diameter_mm_jin2026", "мм"),
+            ("head_to_glenoid_diameter_ratio_jin2026", ""),
         ]:
             results.append(make_fail(pid, unit, ["scapular_cs_unavailable"], series=[ref_s.series_id]))
 

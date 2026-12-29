@@ -631,6 +631,10 @@ class MRIMetryLogic(ScriptedLoadableModuleLogic):
             "MRIMetry_Glenoid_Plane",
             "MRIMetry_Acromion_Axis",
             "MRIMetry_Acromion_Reformat_Plane",
+            "MRIMetry_Jin2026_Glenoid_Height",
+            "MRIMetry_Jin2026_Glenoid_Width",
+            "MRIMetry_Jin2026_Glenoid_Depth",
+            "MRIMetry_Jin2026_Containment_Angle",
         ):
             existing = slicer.mrmlScene.GetFirstNodeByName(name)
             if existing is not None:
@@ -664,6 +668,17 @@ class MRIMetryLogic(ScriptedLoadableModuleLogic):
         _add_line("MRIMetry_Zanetti_Tangent", "zanetti_p_spine", "zanetti_p_cor", (1.0, 0.3, 0.8))
         _add_line("MRIMetry_FossaFloor_Line", "fossa_floor_med", "fossa_floor_lat", (0.2, 0.9, 0.3))
         _add_line("MRIMetry_Acromion_Axis", "acromion_axis_p0", "acromion_axis_p1", (1.0, 0.6, 0.1))
+        _add_line("MRIMetry_Jin2026_Glenoid_Height", "jin2026_height_sup", "jin2026_height_inf", (0.95, 0.25, 0.25))
+        _add_line("MRIMetry_Jin2026_Glenoid_Width", "jin2026_width_ant", "jin2026_width_post", (0.25, 0.85, 0.95))
+        _add_line("MRIMetry_Jin2026_Glenoid_Depth", "jin2026_depth_deepest_pt", "jin2026_depth_foot_pt", (0.95, 0.9, 0.2))
+
+        pF, pG, pH = landmarks.get("jin2026_containment_F"), landmarks.get("jin2026_containment_G"), landmarks.get("jin2026_containment_H")
+        if all(isinstance(p, list) and len(p) == 3 for p in (pF, pG, pH)):
+            ang = slicer.mrmlScene.AddNewNodeByClass("vtkMRMLMarkupsAngleNode", "MRIMetry_Jin2026_Containment_Angle")
+            ang.AddControlPoint([float(x) for x in pG])
+            ang.AddControlPoint([float(x) for x in pF])
+            ang.AddControlPoint([float(x) for x in pH])
+            ang.GetDisplayNode().SetSelectedColor(0.85, 0.4, 1.0)
 
         og = landmarks.get("glenoid_origin")
         ng = landmarks.get("glenoid_normal")
@@ -779,5 +794,11 @@ class MRIMetryTest(ScriptedLoadableModuleTest):
         self.assertLess(abs(by_id["ahd_3d_mm"]["value"] - 8.0), 1.5)
 
         logic.displayMarkups(out["landmarks"])
+        self.assertIn("glenoid_index_jin2026", by_id)
+        self.assertIsNotNone(by_id["glenoid_index_jin2026"]["value"])
+        self.assertIn("humeral_head_containment_angle_jin2026_deg", by_id)
+        self.assertIsNotNone(by_id["humeral_head_containment_angle_jin2026_deg"]["value"])
         self.assertIsNotNone(slicer.mrmlScene.GetFirstNodeByName("MRIMetry_Landmarks"))
+        self.assertIsNotNone(slicer.mrmlScene.GetFirstNodeByName("MRIMetry_Jin2026_Glenoid_Height"))
+        self.assertIsNotNone(slicer.mrmlScene.GetFirstNodeByName("MRIMetry_Jin2026_Containment_Angle"))
         self.delayDisplay("SlicerMRIMetry synthetic phantom test passed!")
