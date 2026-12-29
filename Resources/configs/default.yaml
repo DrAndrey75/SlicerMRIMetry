@@ -1,0 +1,50 @@
+schema_version: "1.0.0"
+package_name: "shoulder_morpho"
+protocol_version: "3.1"
+label_schema_id: "shoulder_master_v3"
+clavicle_boundary: "M_20mm"
+tendon_tears_deferred: true
+
+paths:
+  label_schema: ""
+  cache_dir: "./cache"
+  output_dir: "./runs"
+
+inference:
+  mode: "existing_masks"   # existing_masks | monailabel | local_nnunet
+  largest_cc: false        # MUST remain false to preserve os acromiale and bony fragments
+  monailabel_urls:
+    task11: ""             # Configure your own MONAI Label server URL, e.g. http://<host>:8111
+  active_model: "task11_universal"
+  timeout_sec: 300
+  local_nnunet:
+    task11_model_dir: ""   # Optional: local nnU-Net v2 trainer directory
+    nnunet_results_dir: "" # Optional: local nnUNet_results root directory
+    dataset_id: 102
+    configuration: "3d_iso1mm"
+    trainer: "nnUNetTrainerTask10Universal"
+    folds: [0]
+    checkpoint: "checkpoint_best.pth"
+    disable_tta: true
+    device: "cuda"         # Automatically falls back to cpu if CUDA is unavailable
+
+fusion:
+  target_spacing_mm: 1.0
+  pad_mm: 14.0
+  icp_max_iter: 35
+  icp_trim_frac: 0.8
+  icp_max_angle_deg: 15.0
+  icp_warn_median_mm: 2.5
+
+qc:
+  scapula_medial_min_mm: 45.0
+  scapula_medial_warn_mm: 55.0
+  glenoid_circle_rmse_max_mm: 1.2
+  head_sphere_rmse_warn_mm: 1.5
+  head_sphere_rmse_fail_mm: 2.5
+  y_view_max_oblique_deg: 20.0
+  y_view_or_stability_delta: 0.12
+  fat_muscle_min_contrast: 2.2
+  fat_muscle_good_contrast: 2.5
+  max_slice_thickness_warn_mm: 4.5
+  max_slice_thickness_fail_mm: 7.0

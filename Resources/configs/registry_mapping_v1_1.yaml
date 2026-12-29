@@ -1,0 +1,67 @@
+# Mapping from shoulder_morpho parameters to pathways-shoulder MRI v1.1 form fields
+# and app/templates/imaging_mri_fields.html + imaging_lesion_card.html
+target_app: "pathways-shoulder"
+protocol_version: "v1.1"
+modality: "МРТ"
+
+direct_prefill:
+  slice_thickness_mm: "meta.primary_slice_thickness_mm"
+  sequences: "meta.sequences_summary"
+  acromiohumeral_interval_mm: "ahd_2d_cor_mm"
+  coracohumeral_distance_mm: "chd_3d_mm"
+  bigliani: "bigliani_type"
+  tangent_sign: "tangent_sign_zanetti"
+  goutallier_ssp: "goutallier_proxy_ssp"
+  goutallier_isp: "goutallier_proxy_isp"
+  goutallier_ssc: "goutallier_proxy_ssc"
+  goutallier_tm: "goutallier_proxy_tm"
+  muscle_atrophy: "muscle_atrophy_flag"
+  muscle_atrophy_muscle: "muscle_atrophy_list_ru"
+  ghj_effusion_mm: "ghj_effusion_max_depth_mm"
+  bursa_fmax_mm: "sasd_fluid_max_depth_mm"
+  bursa_fluid: "sasd_fluid_flag"
+  lhbt_position: "lhbt_position"
+  lhbt_structure: "lhbt_structure"
+  ssp_integrity: "ssp_integrity"
+  isp_integrity: "isp_integrity"
+  ssc_integrity: "ssc_integrity"
+  tm_integrity: "tm_integrity"
+
+extended_v1_0_prefill:
+  ssp_muscle_area_mm2: "y_ssp_area_mm2"
+  ssp_fossa_area_mm2: "y_fossa_area_mm2"
+  thomazeau_index: "thomazeau_occupation_ratio"
+  thomazeau_class: "thomazeau_grade"
+  ghj_effusion: "ghj_effusion_flag"
+  humeral_head_position: "humeral_head_position"
+  humeral_head_position_details: "humeral_head_position_details_ru"
+
+manual_only_fields:
+  - scanner
+  - field_strength_t
+  - coil
+  - scan_quality
+  - prior_mri_date
+  - comparability
+  - ssp_thickness_mm
+  - ssp_structure
+  - ssp_mr_signal
+  - ssp_tendinopathy
+  - ssp_calcification
+  - calcification_details
+  - ssp_morphology
+  - ssc_thirds
+  - ssc_lafosse
+  - lhbt_sheath_fluid
+  - bursa_b_mm
+  - bursa_walls_v11
+  - bursa_location
+  - bursa_communicates_ghj
+  - acj_status
+  - glenohumeral_cartilage
+  - labrum_slap
+  - labrum_tear_location
+  - hill_sachs_defect
+  - hill_sachs_details
+  - capsulitis_signs
+  - key_frames_saved

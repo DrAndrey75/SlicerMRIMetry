@@ -1,0 +1,5 @@
+__version__ = "1.2.0"
+SCHEMA_VERSION = "1.2.0"
+PROTOCOL_VERSION = "3.1"
+LABEL_SCHEMA_ID = "shoulder_master_v3"
+CLAVICLE_BOUNDARY = "M_20mm"

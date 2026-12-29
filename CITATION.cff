@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: If you use SlicerMRIMetry in your research, please cite it as below.
+title: SlicerMRIMetry
+abstract: 3D Slicer extension for automated shoulder MRI morphometry from multi-class segmentations (shoulder_master_v3, labels 0..37). Research use only.
+type: software
+version: 1.2.0
+date-released: 2026-12-29
+license: Apache-2.0
+repository-code: https://github.com/DrAndrey75/SlicerMRIMetry
+url: https://github.com/DrAndrey75/SlicerMRIMetry
+authors:
+  - family-names: Zhilyakov
+    given-names: Andrey
+    affiliation: Ural State Medical University
+keywords:
+  - 3D Slicer
+  - shoulder MRI
+  - morphometry
+  - glenoid version
+  - Bigliani
+  - Goutallier
+  - MONAI Label
