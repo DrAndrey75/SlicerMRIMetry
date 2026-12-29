@@ -2,6 +2,11 @@
 
 All notable changes to **SlicerMRIMetry** are documented in this file.
 
+## [1.2.1] - 2026-12-29
+### Added
+- Screenshots of the MRI-metry module and of the slice/3D views with landmark markups, captured on a synthetic shoulder phantom (no patient data).
+- Screenshot URLs in the extension metadata and in the README.
+
 ## [1.2.0] - 2026-12-29
 ### Added
 - Packaged as a standalone, self-contained 3D Slicer extension (`CMakeLists.txt`, `MRIMetryLib/`, `Resources/`, `MRIMetry/`, Apache-2.0 license, `CITATION.cff`, `extensions-index/SlicerMRIMetry.json`).

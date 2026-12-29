@@ -13,6 +13,13 @@
 
 ---
 
+
+![MRI-metry module with the results table and QC colours on a synthetic shoulder phantom](Screenshots/mrimetry_module_phantom.png)
+
+![Slice and 3D views with landmark, axis, and plane markups on the same synthetic phantom](Screenshots/mrimetry_landmarks_phantom_views.png)
+
+The screenshots use a synthetic phantom only. They contain no patient data.
+
 ## Features & Computed Metrics
 
 SlicerMRIMetry builds an anatomical scapular coordinate system on a 1 mm isotropic grid and computes bone, acromion, and rotator-cuff muscle morphometry:
